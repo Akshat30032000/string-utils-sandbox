@@ -4,7 +4,7 @@ import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
-from string_utils import slugify, is_palindrome
+from string_utils import slugify, truncate, is_palindrome
 
 
 class TestSlugify(unittest.TestCase):
@@ -13,6 +13,14 @@ class TestSlugify(unittest.TestCase):
 
     def test_special_characters(self):
         self.assertEqual(slugify("Café & Bar!"), "caf-bar")
+
+
+class TestTruncate(unittest.TestCase):
+    def test_shorter_than_limit_is_unchanged(self):
+        self.assertEqual(truncate("hello", 10), "hello")
+
+    def test_longer_than_limit_gets_ellipsis(self):
+        self.assertEqual(truncate("hello world", 5), "hello...")
 
 
 class TestIsPalindrome(unittest.TestCase):
